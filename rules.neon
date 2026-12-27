@@ -1,0 +1,19 @@
+parametersSchema:
+    noStaticStateOutsideListedPaths: structure([
+        # Where static state is allowed, such as tests/*: fnmatch() patterns from the working
+        # directory, in which * matches a / too
+        paths: listOf(string())
+    ])
+
+parameters:
+    noStaticStateOutsideListedPaths:
+        paths: []
+
+services:
+    -
+        class: IanFlanagan\PhpstanRules\NoStaticStateOutsideListedPaths\NoStaticStateOutsideListedPathsRule
+        arguments:
+            workingDirectory: %currentWorkingDirectory%
+            paths: %noStaticStateOutsideListedPaths.paths%
+        tags:
+            - phpstan.rules.rule
